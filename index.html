@@ -6,20 +6,20 @@
   <title>Solivaro — Mobile Apps Studio</title>
   <meta
     name="description"
-    content="Solivaro — Estúdio independente focado em aplicativos simples, intuitivos e privados para finanças pessoais e produtividade."
+    content="Solivaro — Estúdio independente de aplicativos mobile simples, rápidos e focados na privacidade do usuário."
   />
   <style>
     :root {
-      --bg: #061718;
-      --surface: #0d2b2d;
-      --surface-soft: rgba(13, 43, 45, 0.72);
-      --border: rgba(52, 211, 153, 0.25);
-      --text: #f0fdf4;
-      --muted: #94b8b8;
-      --emerald: #10b981;
-      --emerald-bright: #34d399;
-      --gold: #f59e0b;
-      --acqua: #22d3ee;
+      --bg: #fafafc;
+      --surface: #ffffff;
+      --surface-subtle: #f4f5f8;
+      --border: #e4e7ec;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #4f46e5;
+      --brand-hover: #4338ca;
+      --brand-soft: #eef2ff;
+      --brand-border: #c7d2fe;
     }
 
     * {
@@ -30,9 +30,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.14), transparent 45%),
-                  radial-gradient(circle at top left, rgba(16, 185, 129, 0.14), transparent 45%),
-                  var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
@@ -41,7 +39,7 @@
     .container {
       max-width: 920px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 24px 20px 64px;
     }
 
     nav {
@@ -50,110 +48,144 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 24px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--emerald), var(--acqua));
-      color: var(--bg);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #ffffff;
       font-weight: 800;
-      font-size: 20px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
+      letter-spacing: -0.5px;
     }
 
     .brand-name {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: -0.3px;
     }
 
     .lang-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
 
     .lang-btn {
       background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
+      color: var(--muted);
+      border: none;
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
+      padding: 5px 12px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .lang-btn.active {
-      background: var(--emerald);
-      color: var(--bg);
-      border-color: var(--emerald-bright);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
     }
 
     .hero {
-      padding: 56px 0 40px;
+      padding: 64px 0 48px;
       text-align: center;
     }
 
     .pill {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--gold);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      letter-spacing: 0.4px;
       margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(28px, 5vw, 44px);
-      line-height: 1.18;
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
       margin-bottom: 16px;
+      color: var(--text);
     }
 
     .hero h1 span {
-      color: var(--emerald-bright);
+      color: var(--brand);
     }
 
     .hero p {
-      max-width: 620px;
+      max-width: 600px;
       margin: 0 auto;
       color: var(--muted);
       font-size: 17px;
     }
 
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .pillar-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .pillar-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
     .section-title {
-      font-size: 14px;
+      font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--acqua);
+      color: var(--muted);
       font-weight: 700;
       margin-bottom: 14px;
     }
 
     .app-card {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
       padding: 28px;
       margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -173,22 +205,23 @@
       gap: 14px;
     }
 
-    .app-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #062e22, #10b981);
-      border: 2px solid var(--gold);
+    .app-icon-poupa {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #064e3b, #10b981);
+      color: #fbbf24;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
       font-weight: 800;
-      color: var(--gold);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
     }
 
     .app-title-wrap h2 {
-      font-size: 24px;
+      font-size: 22px;
+      letter-spacing: -0.01em;
     }
 
     .app-title-wrap p {
@@ -196,66 +229,90 @@
       color: var(--muted);
     }
 
+    .app-tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .app-desc {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
     }
 
     .feature-box {
-      background: rgba(6, 23, 24, 0.6);
-      border: 1px solid rgba(148, 184, 184, 0.2);
-      border-radius: 14px;
-      padding: 14px 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
     }
 
     .feature-box strong {
       display: block;
-      color: var(--emerald-bright);
-      font-size: 14px;
-      margin-bottom: 4px;
+      color: var(--text);
+      font-size: 13.5px;
+      margin-bottom: 3px;
     }
 
     .feature-box span {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 6px;
+      gap: 10px;
+      padding-top: 4px;
     }
 
     .btn-primary {
       display: inline-block;
-      background: var(--gold);
-      color: var(--bg);
-      font-weight: 700;
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 600;
       text-decoration: none;
-      padding: 11px 22px;
-      border-radius: 999px;
+      padding: 10px 20px;
+      border-radius: 10px;
       font-size: 14px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
     }
 
     .btn-secondary {
       display: inline-block;
-      background: transparent;
-      color: var(--emerald-bright);
-      border: 1px solid var(--emerald);
-      font-weight: 700;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
       text-decoration: none;
-      padding: 10px 20px;
-      border-radius: 999px;
+      padding: 10px 18px;
+      border-radius: 10px;
       font-size: 14px;
     }
 
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
     .contact-card {
-      background: rgba(13, 43, 45, 0.55);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px;
+      padding: 24px 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -266,12 +323,18 @@
     .contact-card p {
       color: var(--muted);
       font-size: 14px;
+      margin-top: 2px;
     }
 
     .contact-card a {
-      color: var(--gold);
+      color: var(--brand);
       font-weight: 700;
       text-decoration: none;
+      font-size: 15px;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
     }
 
     .lang-section {
@@ -284,7 +347,7 @@
 
     footer {
       text-align: center;
-      margin-top: 40px;
+      margin-top: 48px;
       font-size: 13px;
       color: var(--muted);
     }
@@ -308,30 +371,45 @@
     <!-- PORTUGUÊS -->
     <div id="lang-pt" class="lang-section active">
       <section class="hero">
-        <span class="pill">Estúdio Independente de Aplicativos</span>
-        <h1>Aplicativos simples para <span>hábitos melhores</span> todos os dias.</h1>
+        <span class="pill">Estúdio de Aplicativos Mobile</span>
+        <h1>Software simples e útil para o <span>seu dia a dia</span>.</h1>
         <p>
-          A <strong>Solivaro</strong> cria aplicativos mobile leves, bonitos e 100% focados na sua privacidade,
-          ajudando você a organizar suas metas financeiras e sua rotina sem complicação.
+          A <strong>Solivaro</strong> desenvolve aplicativos independentes para Android e iOS com design limpo,
+          desempenho nativo e respeito total à privacidade dos seus dados.
         </p>
       </section>
 
-      <div class="section-title">Nossos Aplicativos</div>
+      <section class="pillars">
+        <div class="pillar-card">
+          <strong>Design Direto ao Ponto</strong>
+          <p>Interfaces claras e objetivas, pensadas para resolver problemas reais sem distrações.</p>
+        </div>
+        <div class="pillar-card">
+          <strong>Privacidade em Primeiro Lugar</strong>
+          <p>Priorizamos arquiteturas offline-first em que seus dados permanecem sob o seu controle.</p>
+        </div>
+        <div class="pillar-card">
+          <strong>Evolução Contínua</strong>
+          <p>Produtos criados com cuidado técnico e atualizados com base no uso real das pessoas.</p>
+        </div>
+      </section>
+
+      <div class="section-title">Aplicativos Publicados</div>
       <article class="app-card">
         <div class="app-header">
           <div class="app-title-wrap">
-            <div class="app-icon">+</div>
+            <div class="app-icon-poupa">+</div>
             <div>
               <h2>Poupa+</h2>
-              <p>Seu hábito de poupar sempre mais • Android &amp; iOS</p>
+              <p>Finanças Pessoais • Android &amp; iOS</p>
             </div>
           </div>
-          <span class="pill" style="margin-bottom: 0;">100% Offline • Privado</span>
+          <span class="app-tag">100% Offline • Sem Anúncios</span>
         </div>
 
-        <p style="color: #d7ece8;">
-          Transforme o ato de guardar dinheiro em um hábito leve e previsível. Crie quantas metas quiser, escolha o
-          ritmo dos seus depósitos semanais, receba lembretes locais na hora certa e simule o poder dos juros compostos.
+        <p class="app-desc">
+          Crie o hábito de poupar com múltiplas metas personalizadas, depósitos previsíveis (Crescente, Decrescente ou
+          Fixo), lembretes locais por meta e simulador completo de juros compostos.
         </p>
 
         <div class="features-grid">
@@ -340,29 +418,29 @@
             <span>Defina o valor exato que deseja alcançar em cada objetivo.</span>
           </div>
           <div class="feature-box">
-            <strong>3 Modos Previsíveis</strong>
-            <span>Depósitos Crescentes, Decrescentes ou Fixos por semana.</span>
+            <strong>Depósitos Flexíveis</strong>
+            <span>Marque, desmarque ou adiante qualquer parcela fora de ordem.</span>
           </div>
           <div class="feature-box">
-            <strong>Lembretes por Meta</strong>
-            <span>Notificações locais com dia e horário exclusivos para cada meta.</span>
+            <strong>Lembretes Locais</strong>
+            <span>Dia e horário exclusivos de notificação para cada meta.</span>
           </div>
           <div class="feature-box">
             <strong>Simulador de Juros</strong>
-            <span>Calculadora de juros compostos com gráfico e tabela detalhada.</span>
+            <span>Calculadora de juros compostos com gráfico e tabela anual.</span>
           </div>
         </div>
 
         <div class="actions">
-          <a class="btn-primary" href="./poupa-mais/privacy.html">Política de Privacidade (Poupa+)</a>
-          <a class="btn-secondary" href="mailto:suporte.solivaro@gmail.com">Suporte ao Usuário</a>
+          <a class="btn-primary" href="./poupa-mais/privacy.html">Política de Privacidade</a>
+          <a class="btn-secondary" href="mailto:suporte.solivaro@gmail.com">Suporte do App</a>
         </div>
       </article>
 
       <section class="contact-card">
         <div>
           <strong>Fale com a Solivaro</strong>
-          <p>Dúvidas, sugestões de recursos ou suporte sobre nossos aplicativos?</p>
+          <p>Dúvidas, sugestões ou suporte técnico sobre nossos aplicativos?</p>
         </div>
         <a href="mailto:suporte.solivaro@gmail.com">suporte.solivaro@gmail.com</a>
       </section>
@@ -372,60 +450,75 @@
     <div id="lang-en" class="lang-section">
       <section class="hero">
         <span class="pill">Independent Mobile App Studio</span>
-        <h1>Simple apps for <span>better daily habits</span>.</h1>
+        <h1>Thoughtful apps built for <span>everyday life</span>.</h1>
         <p>
-          <strong>Solivaro</strong> builds clean, fast, privacy-first mobile applications designed to help you reach
-          your savings goals and organize your daily routine effortlessly.
+          <strong>Solivaro</strong> crafts independent Android and iOS applications with clean design, fast native
+          performance, and strong respect for user privacy.
         </p>
       </section>
 
-      <div class="section-title">Our Apps</div>
+      <section class="pillars">
+        <div class="pillar-card">
+          <strong>Focused Design</strong>
+          <p>Clean, uncluttered interfaces built to solve real everyday problems effortlessly.</p>
+        </div>
+        <div class="pillar-card">
+          <strong>Privacy First</strong>
+          <p>Offline-first architecture where your personal data stays securely on your device.</p>
+        </div>
+        <div class="pillar-card">
+          <strong>Crafted to Last</strong>
+          <p>Reliable mobile products continuously refined from real user feedback.</p>
+        </div>
+      </section>
+
+      <div class="section-title">Published Apps</div>
       <article class="app-card">
         <div class="app-header">
           <div class="app-title-wrap">
-            <div class="app-icon">+</div>
+            <div class="app-icon-poupa">+</div>
             <div>
               <h2>Save+</h2>
-              <p>Your habit of saving more every week • Android &amp; iOS</p>
+              <p>Personal Finance • Android &amp; iOS</p>
             </div>
           </div>
-          <span class="pill" style="margin-bottom: 0;">100% Offline • Private</span>
+          <span class="app-tag">100% Offline • Ad-Free</span>
         </div>
 
-        <p style="color: #d7ece8;">
-          Turn saving money into a predictable, rewarding habit. Create unlimited goals, pick your weekly deposit
-          rhythm, set per-goal local reminders, and project compound interest growth.
+        <p class="app-desc">
+          Build a consistent saving habit with custom goals, predictable weekly plans (Growing, Decreasing, or Fixed),
+          per-goal local reminders, and a compound interest calculator.
         </p>
 
         <div class="features-grid">
           <div class="feature-box">
             <strong>Multiple Goals</strong>
-            <span>Set the exact target amount for every financial milestone.</span>
+            <span>Set the exact target amount for every personal milestone.</span>
           </div>
           <div class="feature-box">
-            <strong>3 Predictable Modes</strong>
-            <span>Growing, Decreasing, or Fixed weekly deposit plans.</span>
+            <strong>Flexible Deposits</strong>
+            <span>Check off or pay ahead any deposit in any order you prefer.</span>
           </div>
           <div class="feature-box">
-            <strong>Dedicated Reminders</strong>
-            <span>Local on-device alerts with custom days and times per goal.</span>
+            <strong>Local Reminders</strong>
+            <span>Dedicated on-device notification schedules for each goal.</span>
           </div>
           <div class="feature-box">
-            <strong>Yield Simulator</strong>
-            <span>Compound interest calculator with charts and evolution table.</span>
+            <strong>Compound Simulator</strong>
+            <span>Project long-term growth with visual charts and yearly tables.</span>
           </div>
         </div>
 
         <div class="actions">
-          <a class="btn-primary" href="./poupa-mais/privacy.html">Privacy Policy (Save+)</a>
-          <a class="btn-secondary" href="mailto:suporte.solivaro@gmail.com">User Support</a>
+          <a class="btn-primary" href="./poupa-mais/privacy.html">Privacy Policy</a>
+          <a class="btn-secondary" href="mailto:suporte.solivaro@gmail.com">App Support</a>
         </div>
       </article>
 
       <section class="contact-card">
         <div>
           <strong>Contact Solivaro</strong>
-          <p>Questions, feature suggestions, or app support?</p>
+          <p>Questions, ideas, or support regarding our apps?</p>
         </div>
         <a href="mailto:suporte.solivaro@gmail.com">suporte.solivaro@gmail.com</a>
       </section>
@@ -434,30 +527,45 @@
     <!-- ESPAÑOL -->
     <div id="lang-es" class="lang-section">
       <section class="hero">
-        <span class="pill">Estudio Independiente de Aplicaciones</span>
-        <h1>Aplicaciones simples para <span>mejores hábitos diarios</span>.</h1>
+        <span class="pill">Estudio de Aplicaciones Móviles</span>
+        <h1>Software simple y útil para <span>tu día a día</span>.</h1>
         <p>
-          <strong>Solivaro</strong> diseña aplicaciones móviles rápidas, intuitivas y 100% enfocadas en tu privacidad
-          para ayudarte a cumplir tus metas de ahorro sin complicaciones.
+          <strong>Solivaro</strong> desarrolla aplicaciones independientes para Android e iOS con diseño limpio,
+          rendimiento nativo y respeto total por tu privacidad.
         </p>
       </section>
 
-      <div class="section-title">Nuestras Aplicaciones</div>
+      <section class="pillars">
+        <div class="pillar-card">
+          <strong>Diseño Directo</strong>
+          <p>Interfaces claras y sin distracciones pensadas para resolver necesidades reales.</p>
+        </div>
+        <div class="pillar-card">
+          <strong>Privacidad Primero</strong>
+          <p>Arquitectura offline-first donde tus datos permanecen siempre bajo tu control.</p>
+        </div>
+        <div class="pillar-card">
+          <strong>Mejora Continua</strong>
+          <p>Productos cuidados técnicamente y perfeccionados con el uso real.</p>
+        </div>
+      </section>
+
+      <div class="section-title">Aplicaciones Publicadas</div>
       <article class="app-card">
         <div class="app-header">
           <div class="app-title-wrap">
-            <div class="app-icon">+</div>
+            <div class="app-icon-poupa">+</div>
             <div>
               <h2>Ahorra+</h2>
-              <p>Tu hábito de ahorrar siempre más • Android &amp; iOS</p>
+              <p>Finanzas Personales • Android &amp; iOS</p>
             </div>
           </div>
-          <span class="pill" style="margin-bottom: 0;">100% Offline • Privada</span>
+          <span class="app-tag">100% Offline • Sin Anuncios</span>
         </div>
 
-        <p style="color: #d7ece8;">
-          Convierte el ahorro en un hábito sencillo y predecible. Crea todas las metas que necesites, elige el ritmo de
-          tus aportes semanales, programa recordatorios locales y proyecta el interés compuesto.
+        <p class="app-desc">
+          Crea el hábito de ahorrar con metas personalizadas, planes semanales predecibles (Creciente, Decreciente o
+          Fijo), recordatorios locales por meta y simulador de interés compuesto.
         </p>
 
         <div class="features-grid">
@@ -466,12 +574,12 @@
             <span>Define el monto exacto que deseas alcanzar en cada objetivo.</span>
           </div>
           <div class="feature-box">
-            <strong>3 Modos Predecibles</strong>
-            <span>Aportes Crecientes, Decrecientes o Fijos cada semana.</span>
+            <strong>Aportes Flexibles</strong>
+            <span>Marca, desmarca o adelanta cualquier aporte sin orden fijo.</span>
           </div>
           <div class="feature-box">
-            <strong>Recordatorios por Meta</strong>
-            <span>Notificaciones locales con día y hora exclusivos por meta.</span>
+            <strong>Recordatorios Locales</strong>
+            <span>Día y hora exclusivos de notificación para cada meta.</span>
           </div>
           <div class="feature-box">
             <strong>Simulador de Interés</strong>
@@ -480,8 +588,8 @@
         </div>
 
         <div class="actions">
-          <a class="btn-primary" href="./poupa-mais/privacy.html">Política de Privacidad (Ahorra+)</a>
-          <a class="btn-secondary" href="mailto:suporte.solivaro@gmail.com">Soporte al Usuario</a>
+          <a class="btn-primary" href="./poupa-mais/privacy.html">Política de Privacidad</a>
+          <a class="btn-secondary" href="mailto:suporte.solivaro@gmail.com">Soporte Técnico</a>
         </div>
       </article>
 
