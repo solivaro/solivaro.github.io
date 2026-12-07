@@ -3,67 +3,525 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poupa+ / Save+ / Ahorra+ — Solivaro</title>
+  <title>Solivaro — Mobile Apps Studio</title>
+  <meta
+    name="description"
+    content="Solivaro — Estúdio independente focado em aplicativos simples, intuitivos e privados para finanças pessoais e produtividade."
+  />
   <style>
+    :root {
+      --bg: #061718;
+      --surface: #0d2b2d;
+      --surface-soft: rgba(13, 43, 45, 0.72);
+      --border: rgba(52, 211, 153, 0.25);
+      --text: #f0fdf4;
+      --muted: #94b8b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --gold: #f59e0b;
+      --acqua: #22d3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #061718;
-      color: #f0fdf4;
-      display: flex;
+      background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.14), transparent 45%),
+                  radial-gradient(circle at top left, rgba(16, 185, 129, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
       min-height: 100vh;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--acqua));
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0;
-      padding: 24px;
     }
-    .card {
-      max-width: 480px;
-      width: 100%;
-      background: #0d2b2d;
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      border-radius: 20px;
-      padding: 32px;
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .lang-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: var(--bg);
+      border-color: var(--emerald-bright);
+    }
+
+    .hero {
+      padding: 56px 0 40px;
       text-align: center;
     }
-    .badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #f59e0b;
-      color: #061718;
-      font-weight: 800;
-      font-size: 32px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.18;
       margin-bottom: 16px;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 26px;
+
+    .hero h1 span {
+      color: var(--emerald-bright);
     }
-    p {
-      color: #94b8b8;
-      margin: 0 0 24px;
-      line-height: 1.6;
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 17px;
     }
-    a.btn {
+
+    .section-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--acqua);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .app-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #062e22, #10b981);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .app-title-wrap h2 {
+      font-size: 24px;
+    }
+
+    .app-title-wrap p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .feature-box {
+      background: rgba(6, 23, 24, 0.6);
+      border: 1px solid rgba(148, 184, 184, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .feature-box strong {
+      display: block;
+      color: var(--emerald-bright);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .feature-box span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .btn-primary {
       display: inline-block;
-      background: #10b981;
-      color: #061718;
+      background: var(--gold);
+      color: var(--bg);
       font-weight: 700;
       text-decoration: none;
-      padding: 12px 24px;
+      padding: 11px 22px;
       border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--emerald-bright);
+      border: 1px solid var(--emerald);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .contact-card {
+      background: rgba(13, 43, 45, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-card a {
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .lang-section {
+      display: none;
+    }
+
+    .lang-section.active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">+</div>
-    <h1>Poupa+ / Save+ / Ahorra+</h1>
-    <p>Solivaro • <code>com.solivaro.savemoney</code></p>
-    <a class="btn" href="./privacy.html">Política de Privacidade / Privacy Policy</a>
+  <div class="container">
+    <nav>
+      <a class="brand" href="./">
+        <div class="brand-logo">S</div>
+        <div class="brand-name">Solivaro</div>
+      </a>
+
+      <div class="lang-tabs" role="tablist" aria-label="Language">
+        <button class="lang-btn active" data-lang="pt" onclick="setLang('pt')">Português</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang('es')">Español</button>
+      </div>
+    </nav>
+
+    <!-- PORTUGUÊS -->
+    <div id="lang-pt" class="lang-section active">
+      <section class="hero">
+        <span class="pill">Estúdio Independente de Aplicativos</span>
+        <h1>Aplicativos simples para <span>hábitos melhores</span> todos os dias.</h1>
+        <p>
+          A <strong>Solivaro</strong> cria aplicativos mobile leves, bonitos e 100% focados na sua privacidade,
+          ajudando você a organizar suas metas financeiras e sua rotina sem complicação.
+        </p>
+      </section>
+
+      <div class="section-title">Nossos Aplicativos</div>
+      <article class="app-card">
+        <div class="app-header">
+          <div class="app-title-wrap">
+            <div class="app-icon">+</div>
+            <div>
+              <h2>Poupa+</h2>
+              <p>Seu hábito de poupar sempre mais • Android &amp; iOS</p>
+            </div>
+          </div>
+          <span class="pill" style="margin-bottom: 0;">100% Offline • Privado</span>
+        </div>
+
+        <p style="color: #d7ece8;">
+          Transforme o ato de guardar dinheiro em um hábito leve e previsível. Crie quantas metas quiser, escolha o
+          ritmo dos seus depósitos semanais, receba lembretes locais na hora certa e simule o poder dos juros compostos.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <strong>Múltiplas Metas</strong>
+            <span>Defina o valor exato que deseja alcançar em cada objetivo.</span>
+          </div>
+          <div class="feature-box">
+            <strong>3 Modos Previsíveis</strong>
+            <span>Depósitos Crescentes, Decrescentes ou Fixos por semana.</span>
+          </div>
+          <div class="feature-box">
+            <strong>Lembretes por Meta</strong>
+            <span>Notificações locais com dia e horário exclusivos para cada meta.</span>
+          </div>
+          <div class="feature-box">
+            <strong>Simulador de Juros</strong>
+            <span>Calculadora de juros compostos com gráfico e tabela detalhada.</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn-primary" href="./poupa-mais/privacy.html">Política de Privacidade (Poupa+)</a>
+          <a class="btn-secondary" href="mailto:suporte.solivaro@gmail.com">Suporte ao Usuário</a>
+        </div>
+      </article>
+
+      <section class="contact-card">
+        <div>
+          <strong>Fale com a Solivaro</strong>
+          <p>Dúvidas, sugestões de recursos ou suporte sobre nossos aplicativos?</p>
+        </div>
+        <a href="mailto:suporte.solivaro@gmail.com">suporte.solivaro@gmail.com</a>
+      </section>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="lang-section">
+      <section class="hero">
+        <span class="pill">Independent Mobile App Studio</span>
+        <h1>Simple apps for <span>better daily habits</span>.</h1>
+        <p>
+          <strong>Solivaro</strong> builds clean, fast, privacy-first mobile applications designed to help you reach
+          your savings goals and organize your daily routine effortlessly.
+        </p>
+      </section>
+
+      <div class="section-title">Our Apps</div>
+      <article class="app-card">
+        <div class="app-header">
+          <div class="app-title-wrap">
+            <div class="app-icon">+</div>
+            <div>
+              <h2>Save+</h2>
+              <p>Your habit of saving more every week • Android &amp; iOS</p>
+            </div>
+          </div>
+          <span class="pill" style="margin-bottom: 0;">100% Offline • Private</span>
+        </div>
+
+        <p style="color: #d7ece8;">
+          Turn saving money into a predictable, rewarding habit. Create unlimited goals, pick your weekly deposit
+          rhythm, set per-goal local reminders, and project compound interest growth.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <strong>Multiple Goals</strong>
+            <span>Set the exact target amount for every financial milestone.</span>
+          </div>
+          <div class="feature-box">
+            <strong>3 Predictable Modes</strong>
+            <span>Growing, Decreasing, or Fixed weekly deposit plans.</span>
+          </div>
+          <div class="feature-box">
+            <strong>Dedicated Reminders</strong>
+            <span>Local on-device alerts with custom days and times per goal.</span>
+          </div>
+          <div class="feature-box">
+            <strong>Yield Simulator</strong>
+            <span>Compound interest calculator with charts and evolution table.</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn-primary" href="./poupa-mais/privacy.html">Privacy Policy (Save+)</a>
+          <a class="btn-secondary" href="mailto:suporte.solivaro@gmail.com">User Support</a>
+        </div>
+      </article>
+
+      <section class="contact-card">
+        <div>
+          <strong>Contact Solivaro</strong>
+          <p>Questions, feature suggestions, or app support?</p>
+        </div>
+        <a href="mailto:suporte.solivaro@gmail.com">suporte.solivaro@gmail.com</a>
+      </section>
+    </div>
+
+    <!-- ESPAÑOL -->
+    <div id="lang-es" class="lang-section">
+      <section class="hero">
+        <span class="pill">Estudio Independiente de Aplicaciones</span>
+        <h1>Aplicaciones simples para <span>mejores hábitos diarios</span>.</h1>
+        <p>
+          <strong>Solivaro</strong> diseña aplicaciones móviles rápidas, intuitivas y 100% enfocadas en tu privacidad
+          para ayudarte a cumplir tus metas de ahorro sin complicaciones.
+        </p>
+      </section>
+
+      <div class="section-title">Nuestras Aplicaciones</div>
+      <article class="app-card">
+        <div class="app-header">
+          <div class="app-title-wrap">
+            <div class="app-icon">+</div>
+            <div>
+              <h2>Ahorra+</h2>
+              <p>Tu hábito de ahorrar siempre más • Android &amp; iOS</p>
+            </div>
+          </div>
+          <span class="pill" style="margin-bottom: 0;">100% Offline • Privada</span>
+        </div>
+
+        <p style="color: #d7ece8;">
+          Convierte el ahorro en un hábito sencillo y predecible. Crea todas las metas que necesites, elige el ritmo de
+          tus aportes semanales, programa recordatorios locales y proyecta el interés compuesto.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <strong>Múltiples Metas</strong>
+            <span>Define el monto exacto que deseas alcanzar en cada objetivo.</span>
+          </div>
+          <div class="feature-box">
+            <strong>3 Modos Predecibles</strong>
+            <span>Aportes Crecientes, Decrecientes o Fijos cada semana.</span>
+          </div>
+          <div class="feature-box">
+            <strong>Recordatorios por Meta</strong>
+            <span>Notificaciones locales con día y hora exclusivos por meta.</span>
+          </div>
+          <div class="feature-box">
+            <strong>Simulador de Interés</strong>
+            <span>Calculadora de interés compuesto con gráfico y tabla anual.</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn-primary" href="./poupa-mais/privacy.html">Política de Privacidad (Ahorra+)</a>
+          <a class="btn-secondary" href="mailto:suporte.solivaro@gmail.com">Soporte al Usuario</a>
+        </div>
+      </article>
+
+      <section class="contact-card">
+        <div>
+          <strong>Contacto Solivaro</strong>
+          <p>¿Dudas, sugerencias o soporte sobre nuestras aplicaciones?</p>
+        </div>
+        <a href="mailto:suporte.solivaro@gmail.com">suporte.solivaro@gmail.com</a>
+      </section>
+    </div>
+
+    <footer>
+      © 2026 Solivaro • Todos os direitos reservados
+    </footer>
   </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('.lang-section').forEach(function (el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      var target = document.getElementById('lang-' + lang);
+      if (target) target.classList.add('active');
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+    }
+
+    (function initLanguage() {
+      var navLang = (navigator.language || 'pt').toLowerCase();
+      if (navLang.startsWith('es')) {
+        setLang('es');
+      } else if (navLang.startsWith('en')) {
+        setLang('en');
+      } else {
+        setLang('pt');
+      }
+    })();
+  </script>
 </body>
 </html>

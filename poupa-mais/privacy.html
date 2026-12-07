@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Poupa+ / Save+ / Ahorra+ (Solivaro)</title>
+  <style>
+    :root {
+      --bg: #061718;
+      --surface: #0d2b2d;
+      --border: rgba(52, 211, 153, 0.28);
+      --text: #f0fdf4;
+      --muted: #94b8b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --gold: #f59e0b;
+      --acqua: #22d3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .lang-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: var(--bg);
+      border-color: var(--emerald-bright);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: var(--emerald-bright);
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 17px;
+      color: var(--acqua);
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #d7ece8;
+    }
+
+    ul {
+      margin: 8px 0 14px 20px;
+      color: #d7ece8;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .highlight {
+      background: rgba(16, 185, 129, 0.12);
+      border-left: 3px solid var(--emerald);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .contact-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .lang-section {
+      display: none;
+    }
+
+    .lang-section.active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">+</div>
+        <div>
+          <h1>Poupa+ / Save+ / Ahorra+</h1>
+          <p>Solivaro • com.solivaro.savemoney</p>
+        </div>
+      </div>
+
+      <div class="lang-tabs" role="tablist" aria-label="Language">
+        <button class="lang-btn active" data-lang="pt" onclick="setLang('pt')">Português</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang('es')">Español</button>
+      </div>
+    </header>
+
+    <!-- PORTUGUÊS (PT-BR) -->
+    <main id="lang-pt" class="card lang-section active">
+      <h2>Política de Privacidade</h2>
+      <p class="updated">Última atualização: Dezembro de 2026</p>
+
+      <p>
+        Esta Política de Privacidade descreve como o aplicativo <strong>Poupa+</strong> (também distribuído como
+        <strong>Save+</strong> e <strong>Ahorra+</strong>, pacote <code>com.solivaro.savemoney</code>), desenvolvido
+        por <strong>Solivaro</strong>, trata as informações do usuário.
+      </p>
+
+      <div class="highlight">
+        <strong>Resumo rápido:</strong> O Poupa+ é um aplicativo <strong>100% offline</strong>. Nós não coletamos,
+        não vendemos e não enviamos seus dados pessoais ou financeiros para servidores externos.
+      </div>
+
+      <h3>1. Dados Armazenados no Seu Dispositivo</h3>
+      <p>
+        Todas as metas de poupança, valores depositados, datas de depósitos, preferências de moeda e configurações de
+        lembrete inseridos por você são gravados <strong>exclusivamente no armazenamento local (SQLite)</strong> do seu
+        próprio smartphone ou tablet.
+      </p>
+
+      <h3>2. Coleta e Compartilhamento de Dados</h3>
+      <p>
+        O aplicativo não exige criação de conta, não solicita CPF, dados bancários ou senhas, e <strong>não compartilha
+        dados com terceiros</strong>. Nenhuma informação inserida no aplicativo sai do seu dispositivo.
+      </p>
+
+      <h3>3. Permissão de Notificações Locais</h3>
+      <p>
+        Caso você ative os lembretes periódicos em uma meta, o aplicativo solicitará permissão para exibir
+        <strong>notificações locais</strong>. Essas notificações são agendadas diretamente no sistema operacional do seu
+        aparelho (Android ou iOS) apenas nos dias e horários configurados por você, sem uso de servidores externos.
+      </p>
+
+      <h3>4. Recursos Opcionais e Compras no Aplicativo (Freemium)</h3>
+      <p>
+        O Poupa+ é gratuito para download. Caso recursos opcionais pagos (compras no aplicativo ou planos PRO) sejam
+        disponibilizados em atualizações futuras, todo o processamento de pagamento é realizado exclusivamente pela
+        <strong>Google Play Store</strong> ou <strong>Apple App Store</strong>; o aplicativo jamais tem acesso aos dados
+        do seu cartão de crédito ou conta bancária.
+      </p>
+
+      <h3>5. Exclusão de Dados</h3>
+      <p>
+        Você tem controle total sobre seus dados a qualquer momento:
+      </p>
+      <ul>
+        <li>Você pode arquivar ou excluir permanentemente qualquer meta diretamente nas opções de edição da meta.</li>
+        <li>Ao desinstalar o aplicativo ou limpar os dados do app nas configurações do sistema, todos os registros locais são removidos definitivamente.</li>
+      </ul>
+
+      <h3>6. Privacidade de Crianças</h3>
+      <p>
+        O aplicativo não coleta intencionalmente informações pessoais de crianças ou adolescentes. Como todos os dados
+        permanecem exclusivamente no dispositivo local, nenhuma informação pessoal é transmitida pela internet.
+      </p>
+
+      <h3>7. Alterações nesta Política</h3>
+      <p>
+        Esta Política de Privacidade pode ser atualizada periodicamente para refletir novos recursos do aplicativo.
+        Recomendamos consultar esta página sempre que necessário.
+      </p>
+
+      <div class="contact-box">
+        <strong>Contato:</strong><br />
+        E-mail de suporte e privacidade: <a href="mailto:suporte.solivaro@gmail.com">suporte.solivaro@gmail.com</a>
+      </div>
+    </main>
+
+    <!-- ENGLISH (EN) -->
+    <main id="lang-en" class="card lang-section">
+      <h2>Privacy Policy</h2>
+      <p class="updated">Last updated: December 2026</p>
+
+      <p>
+        This Privacy Policy explains how <strong>Save+</strong> (also distributed as <strong>Poupa+</strong> and
+        <strong>Ahorra+</strong>, package <code>com.solivaro.savemoney</code>), developed by
+        <strong>Solivaro</strong>, handles user information.
+      </p>
+
+      <div class="highlight">
+        <strong>Summary:</strong> Save+ is a <strong>100% offline</strong> app. We do not collect, sell, or transmit
+        your personal or financial data to external servers.
+      </div>
+
+      <h3>1. Local On-Device Storage</h3>
+      <p>
+        All savings goals, recorded deposits, deposit dates, currency preferences, and reminder schedules you create are
+        stored <strong>exclusively in local storage (SQLite)</strong> on your own device.
+      </p>
+
+      <h3>2. Data Collection &amp; Third-Party Sharing</h3>
+      <p>
+        The app does not require account registration, does not request banking credentials or sensitive financial
+        identifiers, and <strong>does not share any data with third parties</strong>.
+      </p>
+
+      <h3>3. Local Notifications Permission</h3>
+      <p>
+        If you enable reminders for a goal, the app requests permission to schedule <strong>local notifications</strong>.
+        These alerts are scheduled directly on your device's operating system (Android or iOS) strictly at the days and
+        times you choose, without external servers.
+      </p>
+
+      <h3>4. Optional In-App Purchases (Freemium)</h3>
+      <p>
+        Save+ is free to download. If optional paid features (in-app purchases or PRO upgrades) are offered in future
+        updates, payments are processed exclusively by the <strong>Google Play Store</strong> or
+        <strong>Apple App Store</strong>. The app never accesses your credit card or payment details.
+      </p>
+
+      <h3>5. Data Deletion</h3>
+      <ul>
+        <li>You can archive or permanently delete any goal at any time inside the goal configuration screen.</li>
+        <li>Uninstalling the app or clearing app storage in your device settings permanently removes all local data.</li>
+      </ul>
+
+      <h3>6. Children's Privacy</h3>
+      <p>
+        We do not knowingly collect personal information from children. Because all data stays locally on the device, no
+        personal data is transmitted over the internet.
+      </p>
+
+      <h3>7. Changes to This Policy</h3>
+      <p>
+        We may update this Privacy Policy from time to time as new features are added. Any updates will be published on
+        this page with a revised update date.
+      </p>
+
+      <div class="contact-box">
+        <strong>Contact:</strong><br />
+        Privacy &amp; Support Email: <a href="mailto:suporte.solivaro@gmail.com">suporte.solivaro@gmail.com</a>
+      </div>
+    </main>
+
+    <!-- ESPAÑOL (ES) -->
+    <main id="lang-es" class="card lang-section">
+      <h2>Política de Privacidad</h2>
+      <p class="updated">Última actualización: Diciembre de 2026</p>
+
+      <p>
+        Esta Política de Privacidad explica cómo la aplicación <strong>Ahorra+</strong> (también distribuida como
+        <strong>Poupa+</strong> y <strong>Save+</strong>, paquete <code>com.solivaro.savemoney</code>), desarrollada
+        por <strong>Solivaro</strong>, trata la información del usuario.
+      </p>
+
+      <div class="highlight">
+        <strong>Resumen:</strong> Ahorra+ es una aplicación <strong>100% offline</strong>. No recopilamos, no vendemos
+        ni enviamos tus datos personales o financieros a servidores externos.
+      </div>
+
+      <h3>1. Almacenamiento Local en tu Dispositivo</h3>
+      <p>
+        Todas las metas de ahorro, aportes registrados, fechas, preferencias de moneda y horarios de recordatorio se
+        guardan <strong>exclusivamente en el almacenamiento local (SQLite)</strong> de tu propio dispositivo.
+      </p>
+
+      <h3>2. Recopilación y Uso Compartido de Datos</h3>
+      <p>
+        La aplicación no requiere registro de cuenta, no solicita credenciales bancarias y <strong>no comparte datos con
+        terceros</strong>. Ninguna información registrada sale de tu dispositivo.
+      </p>
+
+      <h3>3. Permiso de Notificaciones Locales</h3>
+      <p>
+        Si activas recordatorios en una meta, la aplicación solicitará permiso para mostrar <strong>notificaciones
+        locales</strong>. Estas alertas se programan directamente en tu dispositivo (Android o iOS) únicamente en los
+        días y horarios que elijas, sin servidores externos.
+      </p>
+
+      <h3>4. Funciones Opcionales y Compras Integradas (Freemium)</h3>
+      <p>
+        Ahorra+ es gratuita para descargar. Si se ofrecen funciones opcionales de pago (compras integradas o versión PRO)
+        en futuras actualizaciones, el procesamiento de pagos lo realiza exclusivamente <strong>Google Play Store</strong>
+        o <strong>Apple App Store</strong>; la aplicación nunca accede a datos de tarjetas bancarias.
+      </p>
+
+      <h3>5. Eliminación de Datos</h3>
+      <ul>
+        <li>Puedes archivar o eliminar permanentemente cualquier meta en cualquier momento desde su pantalla de edición.</li>
+        <li>Al desinstalar la aplicación o borrar sus datos en los ajustes del sistema, toda la información local se elimina de forma definitiva.</li>
+      </ul>
+
+      <h3>6. Privacidad Infantil</h3>
+      <p>
+        La aplicación no recopila deliberadamente datos personales de menores. Como toda la información permanece en el
+        dispositivo local, no se transmite ningún dato personal por internet.
+      </p>
+
+      <h3>7. Cambios en esta Política</h3>
+      <p>
+        Esta Política de Privacidad puede actualizarse ocasionalmente para reflejar mejoras en la aplicación.
+      </p>
+
+      <div class="contact-box">
+        <strong>Contacto:</strong><br />
+        Correo de soporte y privacidad: <a href="mailto:suporte.solivaro@gmail.com">suporte.solivaro@gmail.com</a>
+      </div>
+    </main>
+
+    <footer>
+      © 2026 Solivaro — Poupa+ / Save+ / Ahorra+
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('.lang-section').forEach(function (el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      var target = document.getElementById('lang-' + lang);
+      if (target) target.classList.add('active');
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+    }
+
+    (function initLanguage() {
+      var navLang = (navigator.language || 'pt').toLowerCase();
+      if (navLang.startsWith('es')) {
+        setLang('es');
+      } else if (navLang.startsWith('en')) {
+        setLang('en');
+      } else {
+        setLang('pt');
+      }
+    })();
+  </script>
+</body>
+</html>
