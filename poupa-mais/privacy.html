@@ -36,6 +36,26 @@
       margin: 0 auto;
     }
 
+    .top-bar {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .back-link:hover {
+      color: var(--emerald-bright);
+      text-decoration: none;
+    }
+
     header {
       display: flex;
       flex-wrap: wrap;
@@ -53,17 +73,14 @@
       gap: 12px;
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--bg);
-      font-weight: 800;
-      font-size: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
     }
 
     .brand h1 {
@@ -184,12 +201,16 @@
 </head>
 <body>
   <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="https://solivaro.github.io/">← Solivaro</a>
+    </div>
+
     <header>
       <div class="brand">
-        <div class="brand-badge">+</div>
+        <img class="brand-icon" src="/poupa-mais/icon.png" alt="Poupa+" />
         <div>
           <h1>Poupa+ / Save+ / Ahorra+</h1>
-          <p>Solivaro • com.solivaro.savemoney</p>
+          <p><a href="https://solivaro.github.io/" style="color: var(--muted);">Solivaro</a> • com.solivaro.savemoney</p>
         </div>
       </div>
 
@@ -403,7 +424,7 @@
     </main>
 
     <footer>
-      © 2026 Solivaro — Poupa+ / Save+ / Ahorra+
+      © 2026 <a href="https://solivaro.github.io/">Solivaro</a> — Poupa+ / Save+ / Ahorra+
     </footer>
   </div>
 
