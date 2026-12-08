@@ -442,13 +442,13 @@
     }
 
     (function initLanguage() {
-      var navLang = (navigator.language || 'pt').toLowerCase();
-      if (navLang.startsWith('es')) {
-        setLang('es');
-      } else if (navLang.startsWith('en')) {
-        setLang('en');
-      } else {
+      var navLang = (navigator.language || 'en').toLowerCase();
+      if (navLang.startsWith('pt')) {
         setLang('pt');
+      } else if (navLang.startsWith('es')) {
+        setLang('es');
+      } else {
+        setLang('en');
       }
     })();
   </script>
